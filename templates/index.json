@@ -40,7 +40,8 @@
         "s3"
       ],
       "settings": {
-        "scheme": "honey",
+        "scheme": "light",
+        "layout": "split",
         "button_link": "shopify://collections/visi-produkti",
         "button2_link": "shopify://pages/par-mums"
       }
