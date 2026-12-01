@@ -2,6 +2,26 @@
   "sections": {
     "main": {
       "type": "main-blog",
+      "blocks": {
+        "tab_blog": {
+          "type": "tab",
+          "settings": {
+            "blog": "news",
+            "label": "Blogs"
+          }
+        },
+        "tab_recipes": {
+          "type": "tab",
+          "settings": {
+            "blog": "receptes",
+            "label": "Receptes"
+          }
+        }
+      },
+      "block_order": [
+        "tab_blog",
+        "tab_recipes"
+      ],
       "settings": {
         "scheme": "lime"
       }

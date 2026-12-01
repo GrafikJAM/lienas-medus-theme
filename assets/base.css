@@ -407,12 +407,34 @@ body.drawer-open { overflow: hidden; }
 @media (max-width: 599px) { .form-grid { grid-template-columns: 1fr; } }
 
 /* ---------- Blog ---------- */
+.blog-tabs { margin-top: 1.5rem; }
 .article-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 40px); }
 .article-card { text-decoration: none; display: grid; gap: .8rem; }
 .article-card img { aspect-ratio: 4/3; object-fit: cover; width: 100%; border: var(--rule); }
 .article-card h3 { margin: 0; }
 .article { max-width: 760px; margin: 0 auto; }
 @media (max-width: 849px) { .article-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Recipe ---------- */
+.recipe__head { max-width: 900px; }
+.recipe__image img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border: var(--rule); margin: 2rem 0; }
+.recipe__grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: clamp(24px, 5vw, 72px); align-items: start; margin-top: 2rem; }
+.recipe__grid--solo { grid-template-columns: minmax(0, 760px); }
+.recipe__aside { position: sticky; top: 100px; display: grid; gap: .8rem; }
+.recipe__body > p:first-child { font-size: clamp(1.15rem, 1.8vw, 1.45rem); }
+.recipe__body h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); margin: 2.5rem 0 1rem; }
+.recipe-facts { list-style: none; padding: 0; margin: 1.5rem 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.recipe-facts li { border: var(--rule); border-radius: 999px; padding: .35em 1em; font-weight: var(--font-body-weight-bold); }
+.recipe__body ul:not(.recipe-facts) { padding-left: 1.2em; }
+.recipe__body ul:not(.recipe-facts) li { margin-bottom: .4em; }
+.recipe__body ol { padding-left: 0; list-style: none; counter-reset: step; }
+.recipe__body ol li { counter-increment: step; position: relative; padding-left: 3rem; margin-bottom: 1.2em; }
+.recipe__body ol li::before { content: counter(step); position: absolute; left: 0; top: -.1em; width: 2rem; height: 2rem; border-radius: 50%; background: var(--c-honey); color: var(--c-dark); display: grid; place-items: center; font-weight: var(--font-body-weight-bold); }
+.recipe-tip { background: var(--c-lime); color: var(--c-dark); border: var(--rule); border-radius: 16px; padding: 1.2rem 1.4rem; margin-top: 2.5rem; }
+@media (max-width: 849px) {
+  .recipe__grid { grid-template-columns: 1fr; }
+  .recipe__aside { position: static; max-width: 360px; }
+}
 
 /* ---------- Misc ---------- */
 .placeholder-svg { width: 100%; height: 100%; background: rgba(29, 32, 43, .08); fill: rgba(29, 32, 43, .35); }

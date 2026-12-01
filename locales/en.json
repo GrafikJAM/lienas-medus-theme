@@ -75,6 +75,7 @@
   },
   "blog": {
     "back": "Back to blog",
+    "tabs": "Blog sections",
     "by": "By {{ author }}"
   },
   "contact": {
