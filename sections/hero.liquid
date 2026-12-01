@@ -4,7 +4,11 @@
   if s.layout == 'full'
     assign layout_class = 'hero--full'
   endif
-  if s.video != blank and s.video_style == 'card'
+  assign has_video = false
+  if s.video != blank or s.video_url != blank
+    assign has_video = true
+  endif
+  if has_video and s.video_style == 'card'
     assign layout_class = layout_class | append: ' hero--card'
   endif
 -%}
@@ -28,6 +32,10 @@
         {%- if s.video != blank -%}
           <div class="hero__video-wrap" style="--ar: {{ s.video.aspect_ratio | default: 1.7778 }}; --card-tilt: {{ s.card_tilt }}deg">
             {{ s.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, preload: 'metadata', image_size: '1600x', class: 'hero__video' }}
+          </div>
+        {%- elsif s.video_url != blank -%}
+          <div class="hero__video-wrap" style="--ar: {{ s.video_ratio | default: 2 }}; --card-tilt: {{ s.card_tilt }}deg">
+            <video class="hero__video" src="{{ s.video_url }}" autoplay muted loop playsinline preload="metadata"></video>
           </div>
         {%- elsif s.image -%}
           {{ s.image | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '600, 900, 1200, 1600, 2000, 2400', sizes: '(min-width: 900px) 50vw, 100vw', alt: s.image.alt }}
@@ -60,6 +68,8 @@
     { "type": "url", "id": "button2_link", "label": "Second button link" },
     { "type": "header", "content": "Video" },
     { "type": "video", "id": "video", "label": "Video", "info": "Plays muted on loop. Pick it from Content → Files. Shown instead of the image." },
+    { "type": "text", "id": "video_url", "label": "Or video file URL (.mp4)", "info": "Used when no video is picked above. Defaults to the video from the current lienasmedus.lv homepage." },
+    { "type": "range", "id": "video_ratio", "label": "Video URL aspect ratio (width ÷ height)", "min": 0.5, "max": 2.5, "step": 0.1, "default": 2 },
     { "type": "select", "id": "video_style", "label": "Video style", "default": "card", "options": [ { "value": "card", "label": "Floating thumbnail" }, { "value": "fill", "label": "Fill the area edge to edge" } ] },
     { "type": "range", "id": "card_tilt", "label": "Thumbnail tilt", "min": -6, "max": 6, "step": 1, "unit": "°", "default": -2 },
     { "type": "header", "content": "Image" },
