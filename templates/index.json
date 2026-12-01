@@ -138,7 +138,7 @@
     "story": {
       "type": "image-with-text",
       "settings": {
-        "scheme": "dark",
+        "scheme": "light",
         "big_number": "2006",
         "button_link": "shopify://pages/par-mums",
         "show_stamp": true
@@ -147,14 +147,14 @@
     "eat": {
       "type": "eat-with",
       "settings": {
-        "scheme": "lime",
+        "scheme": "light",
         "button_link": "shopify://blogs/blogs"
       }
     },
     "mixes": {
       "type": "featured-collection",
       "settings": {
-        "scheme": "honey",
+        "scheme": "light",
         "eyebrow": "Medus + garšaugi",
         "heading": "Medus maisījumi",
         "collection": "medus-maisijumi",
@@ -232,14 +232,14 @@
         "b3"
       ],
       "settings": {
-        "scheme": "green",
+        "scheme": "light",
         "button_link": "shopify://products/nedelas-kaste"
       }
     },
     "visit": {
       "type": "banner",
       "settings": {
-        "scheme": "propolis",
+        "scheme": "light",
         "sticker": "Atbrauc ciemos!",
         "sticker_color": "honey",
         "heading": "Ciemojies mūsu saimniecībā",
@@ -251,7 +251,7 @@
     "newsletter": {
       "type": "newsletter",
       "settings": {
-        "scheme": "honey"
+        "scheme": "light"
       }
     }
   },

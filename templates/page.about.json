@@ -3,13 +3,13 @@
     "main": {
       "type": "main-page",
       "settings": {
-        "scheme": "honey"
+        "scheme": "light"
       }
     },
     "story": {
       "type": "image-with-text",
       "settings": {
-        "scheme": "dark",
+        "scheme": "light",
         "big_number": "2006",
         "show_stamp": true,
         "button_label": ""
@@ -18,7 +18,7 @@
     "family": {
       "type": "image-with-text",
       "settings": {
-        "scheme": "green",
+        "scheme": "light",
         "reverse": true,
         "big_number": "",
         "eyebrow": "Ģimenes saimniecība",
@@ -30,7 +30,7 @@
     "nature": {
       "type": "image-with-text",
       "settings": {
-        "scheme": "propolis",
+        "scheme": "light",
         "big_number": "",
         "eyebrow": "No dabas līdz produktam",
         "heading": "Upe, mežs, pļava un dārzs.",
@@ -42,7 +42,7 @@
     "visit": {
       "type": "banner",
       "settings": {
-        "scheme": "honey",
+        "scheme": "light",
         "sticker": "Atbrauc ciemos!",
         "sticker_color": "dark",
         "heading": "Ciemojies mūsu saimniecībā",

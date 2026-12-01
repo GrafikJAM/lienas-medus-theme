@@ -4,7 +4,7 @@
   "sections": {
     "announcement": {
       "type": "announcement-bar",
-      "settings": { "text": "BEZMAKSAS PIEGĀDE PASŪTĪJUMIEM VIRS €40", "scheme": "honey" }
+      "settings": { "text": "BEZMAKSAS PIEGĀDE PASŪTĪJUMIEM VIRS €40", "scheme": "dark" }
     },
     "header": {
       "type": "header",

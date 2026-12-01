@@ -65,7 +65,7 @@
     "related": {
       "type": "related-products",
       "settings": {
-        "scheme": "honey",
+        "scheme": "light",
         "heading": "Lieliski sader ar",
         "fallback_collection": "populari"
       }

@@ -3,13 +3,13 @@
     "main": {
       "type": "main-collection",
       "settings": {
-        "scheme": "honey"
+        "scheme": "light"
       }
     },
     "newsletter": {
       "type": "newsletter",
       "settings": {
-        "scheme": "dark"
+        "scheme": "light"
       }
     }
   },
