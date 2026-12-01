@@ -407,6 +407,7 @@ body.drawer-open { overflow: hidden; }
 @media (max-width: 599px) { .form-grid { grid-template-columns: 1fr; } }
 
 /* ---------- Blog ---------- */
+.blog-tabs { margin-top: 1.5rem; }
 .article-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 40px); }
 .article-card { text-decoration: none; display: grid; gap: .8rem; }
 .article-card img { aspect-ratio: 4/3; object-fit: cover; width: 100%; border: var(--rule); }

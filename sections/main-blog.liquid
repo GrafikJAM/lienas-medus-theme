@@ -1,5 +1,17 @@
 <section class="collection-hero section--tight scheme-{{ section.settings.scheme }}">
-  <div class="page-width"><h1 class="display">{{ blog.title }}</h1></div>
+  <div class="page-width">
+    <h1 class="display">{{ blog.title }}</h1>
+    {%- if section.blocks.size > 1 -%}
+      <nav class="chips blog-tabs" aria-label="{{ 'blog.tabs' | t }}">
+        {%- for block in section.blocks -%}
+          {%- assign tab_blog = block.settings.blog -%}
+          {%- if tab_blog != blank -%}
+            <a class="chip" href="{{ tab_blog.url }}"{% if tab_blog.handle == blog.handle %} aria-current="page"{% endif %} {{ block.shopify_attributes }}>{{ block.settings.label | default: tab_blog.title }}</a>
+          {%- endif -%}
+        {%- endfor -%}
+      </nav>
+    {%- endif -%}
+  </div>
 </section>
 <section class="section">
   <div class="page-width">
@@ -28,5 +40,13 @@
 </section>
 
 {% schema %}
-{ "name": "Blog", "settings": [ {"type": "select", "id": "scheme", "label": "Colour block", "default": "lime", "options": [{"value": "light", "label": "LM Light"}, {"value": "honey", "label": "LM Honey"}, {"value": "dark", "label": "LM Dark"}, {"value": "propolis", "label": "LM Propolis"}, {"value": "green", "label": "Green"}, {"value": "lime", "label": "Lime"}, {"value": "lavender", "label": "Lavender"}, {"value": "sky", "label": "Sky"}]} ] }
+{ "name": "Blog",
+  "blocks": [
+    { "type": "tab", "name": "Tab", "settings": [
+      { "type": "blog", "id": "blog", "label": "Blog" },
+      { "type": "text", "id": "label", "label": "Label", "info": "Defaults to the blog title" }
+    ] }
+  ],
+  "max_blocks": 6,
+  "settings": [ {"type": "select", "id": "scheme", "label": "Colour block", "default": "lime", "options": [{"value": "light", "label": "LM Light"}, {"value": "honey", "label": "LM Honey"}, {"value": "dark", "label": "LM Dark"}, {"value": "propolis", "label": "LM Propolis"}, {"value": "green", "label": "Green"}, {"value": "lime", "label": "Lime"}, {"value": "lavender", "label": "Lavender"}, {"value": "sky", "label": "Sky"}]} ] }
 {% endschema %}

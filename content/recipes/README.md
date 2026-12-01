@@ -5,7 +5,7 @@
 
 ## Publishing a recipe in Shopify
 
-1. **Online Store → Blog posts → Manage blogs**: create a blog called **Receptes** (handle `receptes`).
+1. **Online Store → Blog posts → Manage blogs**: create a blog called **Receptes** (handle `receptes`). The blog page shows tabs for *Blogs* (`news`) and *Receptes*; change them in the theme editor under Blog → Tab blocks.
 2. **Add blog post**, title from the table below, blog *Receptes*.
 3. In the content editor click **Show HTML** (`<>`) and paste the matching file from `html/`.
 4. **Tags**: add the `produkts-…` tag from the table. It shows the honey mix as a buy card beside the recipe.

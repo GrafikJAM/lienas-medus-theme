@@ -147,7 +147,7 @@
       "type": "eat-with",
       "settings": {
         "scheme": "lime",
-        "button_link": "shopify://blogs/blogs"
+        "button_link": "shopify://blogs/receptes"
       }
     },
     "mixes": {
