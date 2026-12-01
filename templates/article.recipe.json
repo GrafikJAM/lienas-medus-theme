@@ -1,0 +1,22 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-recipe"
+    },
+    "mixes": {
+      "type": "featured-collection",
+      "settings": {
+        "scheme": "honey",
+        "eyebrow": "Medus + garšaugi",
+        "heading": "Pamēģini arī citus maisījumus",
+        "collection": "medus-maisijumi",
+        "limit": 4,
+        "columns": 4
+      }
+    }
+  },
+  "order": [
+    "main",
+    "mixes"
+  ]
+}
