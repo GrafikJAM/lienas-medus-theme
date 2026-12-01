@@ -45,7 +45,8 @@
         "video_url": "https://lienasmedus.lv/cdn/shop/videos/c/vp/15f6fcd3014347e29c696be5bbcb6e15/15f6fcd3014347e29c696be5bbcb6e15.HD-1080p-7.2Mbps-10226363.mp4?v=0",
         "video_style": "card",
         "button_link": "shopify://collections/visi-produkti",
-        "button2_link": "shopify://pages/par-mums"
+        "button2_link": "shopify://pages/par-mums",
+        "show_stamp": false
       }
     },
     "marquee": {
@@ -143,7 +144,7 @@
         "scheme": "light",
         "big_number": "2006",
         "button_link": "shopify://pages/par-mums",
-        "show_stamp": true
+        "show_stamp": false
       }
     },
     "eat": {

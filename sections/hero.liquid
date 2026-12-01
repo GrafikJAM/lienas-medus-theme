@@ -12,7 +12,7 @@
     assign layout_class = layout_class | append: ' hero--card'
   endif
 -%}
-<section class="hero {{ layout_class }} scheme-{{ s.scheme }}" style="--overlay: {{ s.overlay | divided_by: 100.0 }}">
+<section data-hero class="hero {{ layout_class }} scheme-{{ s.scheme }}" style="--overlay: {{ s.overlay | divided_by: 100.0 }}">
   <div class="page-width">
     <div class="hero__grid">
       <div class="hero__content">
@@ -32,10 +32,28 @@
         {%- if s.video != blank -%}
           <div class="hero__video-wrap" style="--ar: {{ s.video.aspect_ratio | default: 1.7778 }}; --card-tilt: {{ s.card_tilt }}deg">
             {{ s.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, preload: 'metadata', image_size: '1600x', class: 'hero__video' }}
+            <div class="hero__video-controls">
+              <button type="button" class="hero__video-btn" data-video-sound aria-pressed="false" aria-label="Ieslēgt skaņu">
+                <svg class="icon-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <svg class="icon-sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+              </button>
+              <button type="button" class="hero__video-btn" data-video-fullscreen aria-label="Pilnekrāns">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
           </div>
         {%- elsif s.video_url != blank -%}
           <div class="hero__video-wrap" style="--ar: {{ s.video_ratio | default: 2 }}; --card-tilt: {{ s.card_tilt }}deg">
             <video class="hero__video" src="{{ s.video_url }}" autoplay muted loop playsinline preload="metadata"></video>
+            <div class="hero__video-controls">
+              <button type="button" class="hero__video-btn" data-video-sound aria-pressed="false" aria-label="Ieslēgt skaņu">
+                <svg class="icon-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <svg class="icon-sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+              </button>
+              <button type="button" class="hero__video-btn" data-video-fullscreen aria-label="Pilnekrāns">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
           </div>
         {%- elsif s.image -%}
           {{ s.image | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '600, 900, 1200, 1600, 2000, 2400', sizes: '(min-width: 900px) 50vw, 100vw', alt: s.image.alt }}
@@ -71,12 +89,12 @@
     { "type": "text", "id": "video_url", "label": "Or video file URL (.mp4)", "info": "Used when no video is picked above. Defaults to the video from the current lienasmedus.lv homepage." },
     { "type": "range", "id": "video_ratio", "label": "Video URL aspect ratio (width ÷ height)", "min": 0.5, "max": 2.5, "step": 0.1, "default": 2 },
     { "type": "select", "id": "video_style", "label": "Video style", "default": "card", "options": [ { "value": "card", "label": "Floating thumbnail" }, { "value": "fill", "label": "Fill the area edge to edge" } ] },
-    { "type": "range", "id": "card_tilt", "label": "Thumbnail tilt", "min": -6, "max": 6, "step": 1, "unit": "°", "default": -2 },
+    { "type": "range", "id": "card_tilt", "label": "Thumbnail tilt", "min": -6, "max": 6, "step": 1, "unit": "°", "default": 0 },
     { "type": "header", "content": "Image" },
     { "type": "image_picker", "id": "image", "label": "Image" },
     { "type": "checkbox", "id": "contain", "label": "Fit media instead of cropping (for cut-out jar shots)", "default": false },
     { "type": "range", "id": "overlay", "label": "Dark overlay (full-width layout)", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 35 },
-    { "type": "checkbox", "id": "show_stamp", "label": "Show rotating brand badge", "default": true }
+    { "type": "checkbox", "id": "show_stamp", "label": "Show rotating brand badge", "default": false }
   ],
   "blocks": [
     {

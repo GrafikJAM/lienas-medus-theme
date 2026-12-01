@@ -2,7 +2,7 @@
   {%- if section.settings.heading != blank -%}
     <div class="page-width section--tight"><h2>{{ section.settings.heading }}</h2></div>
   {%- endif -%}
-  <div class="tiles" style="--cols: {{ section.blocks.size | at_most: 4 }}">
+  <div class="tiles{% if section.settings.image_style == 'fill' %} tiles--fill{% endif %}" style="--cols: {{ section.blocks.size | at_most: 4 }}">
     {%- for block in section.blocks -%}
       {%- liquid
         assign c = block.settings.collection
@@ -27,7 +27,8 @@
   "name": "Category tiles",
   "max_blocks": 4,
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading" }
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "select", "id": "image_style", "label": "Image style", "default": "fill", "options": [ { "value": "fill", "label": "Photo fills the whole tile" }, { "value": "cutout", "label": "Cut-out product on colour" } ] }
   ],
   "blocks": [
     {
