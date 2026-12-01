@@ -6,7 +6,9 @@
         <div class="feature reveal" {{ block.shopify_attributes }}>
           <div class="feature__icon">
             {%- if block.settings.icon -%}
-              {{ block.settings.icon | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}
+              {{ block.settings.icon | image_url: width: 320 | image_tag: loading: 'lazy', alt: '' }}
+            {%- elsif block.settings.illustration != 'none' -%}
+              {% render 'illustration', name: block.settings.illustration %}
             {%- else -%}
               {% render 'logo-mark', class: 'feature__mark' %}
             {%- endif -%}
@@ -31,7 +33,8 @@
     {
       "type": "feature", "name": "Feature",
       "settings": [
-        { "type": "image_picker", "id": "icon", "label": "Icon" },
+        { "type": "select", "id": "illustration", "label": "Illustration", "default": "bee", "options": [ { "value": "bee", "label": "Bee" }, { "value": "skep", "label": "Beehive" }, { "value": "dipper", "label": "Honey dipper and jar" }, { "value": "box", "label": "Delivery box" }, { "value": "none", "label": "None (logo mark)" } ] },
+        { "type": "image_picker", "id": "icon", "label": "Custom icon", "info": "Overrides the illustration." },
         { "type": "text", "id": "title", "label": "Title", "default": "Bioloģisks" },
         { "type": "textarea", "id": "text", "label": "Text", "default": "Bez ķimikālijām, tikai bites, pļava un mežs." }
       ]
@@ -41,10 +44,10 @@
     {
       "name": "Features",
       "blocks": [
-        { "type": "feature", "settings": { "title": "Bioloģisks", "text": "Bez ķimikālijām – tikai bites, pļava un mežs." } },
-        { "type": "feature", "settings": { "title": "Ģimenes saimniecība", "text": "Dzimtas tradīcijas biškopībā kopš 2006. gada." } },
-        { "type": "feature", "settings": { "title": "Roku darbs", "text": "Katrs maisījums sajaukts ar rokām mazās partijās." } },
-        { "type": "feature", "settings": { "title": "Piegāde ceturtdienās", "text": "Bezmaksas piegāde katru ceturtdienu 8:00–16:00." } }
+        { "type": "feature", "settings": { "illustration": "bee", "title": "Bioloģisks", "text": "Bez ķimikālijām – tikai bites, pļava un mežs." } },
+        { "type": "feature", "settings": { "illustration": "skep", "title": "Ģimenes saimniecība", "text": "Dzimtas tradīcijas biškopībā kopš 2006. gada." } },
+        { "type": "feature", "settings": { "illustration": "dipper", "title": "Roku darbs", "text": "Katrs maisījums sajaukts ar rokām mazās partijās." } },
+        { "type": "feature", "settings": { "illustration": "box", "title": "Piegāde ceturtdienās", "text": "Bezmaksas piegāde katru ceturtdienu 8:00–16:00." } }
       ]
     }
   ]

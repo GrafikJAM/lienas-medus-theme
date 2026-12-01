@@ -171,28 +171,32 @@
           "type": "feature",
           "settings": {
             "title": "Bioloģisks",
-            "text": "Bez ķimikālijām – tikai bites, pļava un mežs."
+            "text": "Bez ķimikālijām – tikai bites, pļava un mežs.",
+            "illustration": "bee"
           }
         },
         "f2": {
           "type": "feature",
           "settings": {
             "title": "Ģimenes saimniecība",
-            "text": "Dzimtas tradīcijas biškopībā kopš 2006. gada."
+            "text": "Dzimtas tradīcijas biškopībā kopš 2006. gada.",
+            "illustration": "skep"
           }
         },
         "f3": {
           "type": "feature",
           "settings": {
             "title": "Roku darbs",
-            "text": "Katrs maisījums sajaukts ar rokām mazās partijās."
+            "text": "Katrs maisījums sajaukts ar rokām mazās partijās.",
+            "illustration": "dipper"
           }
         },
         "f4": {
           "type": "feature",
           "settings": {
             "title": "Piegāde ceturtdienās",
-            "text": "Bezmaksas piegāde katru ceturtdienu 8:00–16:00."
+            "text": "Bezmaksas piegāde katru ceturtdienu 8:00–16:00.",
+            "illustration": "box"
           }
         }
       },
@@ -241,9 +245,9 @@
     "visit": {
       "type": "banner",
       "settings": {
-        "scheme": "light",
+        "scheme": "honey",
         "sticker": "Atbrauc ciemos!",
-        "sticker_color": "honey",
+        "sticker_color": "dark",
         "heading": "Ciemojies mūsu saimniecībā",
         "text": "<p>Iepazīsti bites, dārzu un mūsu ceļu uz radošu, dabīgu dzīvesveidu.</p>",
         "button_label": "Piesakies",

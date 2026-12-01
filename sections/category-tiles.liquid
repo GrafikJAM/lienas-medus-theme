@@ -10,7 +10,7 @@
       -%}
       <a class="tile scheme-{{ block.settings.scheme }}" href="{{ c.url | default: '#' }}" {{ block.shopify_attributes }}>
         <div>
-          {%- if block.settings.sticker != blank -%}<span class="sticker sticker--light" style="--tilt:-5deg">{{ block.settings.sticker }}</span>{%- endif -%}
+          {%- if block.settings.sticker != blank -%}<span class="sticker sticker--light">{{ block.settings.sticker }}</span>{%- endif -%}
           <h3 class="tile__title">{{ block.settings.title | default: c.title }}</h3>
         </div>
         {%- if img -%}
