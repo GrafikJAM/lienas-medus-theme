@@ -480,3 +480,8 @@ body.drawer-open { overflow: hidden; }
 @media (max-width: 599px) { .site-footer__badge { display: none; } }
 .password-badge { width: min(70vw, 280px); height: auto; margin: 0 auto 2rem; }
 .giftcard-logo { width: min(80vw, 420px); height: auto; margin: 0 auto 2rem; }
+
+/* Image-with-text: illustration panel */
+.split__media--illo { display: grid; place-items: center; background: var(--c-honey); color: var(--c-dark); --bg: var(--c-honey); min-height: clamp(320px, 40vw, 560px); }
+.split__media--illo .split__illo { width: min(62%, 380px); height: auto; }
+.split--reverse .split__media--illo { background: var(--c-green); color: var(--c-light); --bg: var(--c-green); }

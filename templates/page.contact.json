@@ -8,11 +8,28 @@
     },
     "form": {
       "type": "contact-form",
-      "settings": {}
+      "settings": {
+        "scheme": "light",
+        "heading": "Sazinies ar mums!",
+        "text": "<p>Jautājumi par pasūtījumu, sadarbību vai ciemošanos saimniecībā? Raksti mums, un mēs atbildēsim pēc iespējas ātrāk.</p>"
+      }
+    },
+    "visit": {
+      "type": "banner",
+      "settings": {
+        "scheme": "honey",
+        "sticker": "Atbrauc ciemos!",
+        "sticker_color": "dark",
+        "heading": "Ciemojies mūsu saimniecībā",
+        "text": "<p>Iepazīsti mūsu lauksaimniecības procesus un ceļu uz radošu, dabīgu dzīvesveidu. Piesakies ar formu augstāk.</p>",
+        "image": "shopify://shop_images/Lienas_Medus_Alens_Lidaks_07_2021-272.jpg",
+        "button_label": ""
+      }
     }
   },
   "order": [
     "main",
-    "form"
+    "form",
+    "visit"
   ]
 }
