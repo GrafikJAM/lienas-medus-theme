@@ -17,7 +17,7 @@
         {%- endfor -%}
       </div>
       {%- if paginate.pages > 1 -%}
-        <nav class="pagination" aria-label="Pagination">
+        <nav class="pagination" aria-label="Lapas">
           {%- for part in paginate.parts -%}
             {%- if part.is_link -%}<a href="{{ part.url }}">{{ part.title }}</a>{%- else -%}<span class="current">{{ part.title }}</span>{%- endif -%}
           {%- endfor -%}
