@@ -195,8 +195,8 @@
         "f4": {
           "type": "feature",
           "settings": {
-            "title": "Piegāde ceturtdienās",
-            "text": "Bezmaksas piegāde katru ceturtdienu 8:00–16:00.",
+            "title": "Piegāde uz Kalnciema Tirgu",
+            "text": "Katru sestdienu 8:00–16:00.",
             "illustration": "box"
           }
         }
@@ -223,7 +223,7 @@
         "b2": {
           "type": "point",
           "settings": {
-            "text": "Bezmaksas piegāde katru ceturtdienu 8:00–16:00"
+            "text": "Piegāde uz Kalnciema Tirgu katru sestdienu 8:00–16:00"
           }
         },
         "b3": {
