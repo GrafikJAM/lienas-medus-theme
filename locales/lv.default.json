@@ -40,6 +40,7 @@
     "empty": "Šajā kategorijā vēl nav produktu.",
     "all": "Visi",
     "products_count": {
+      "zero": "{{ count }} produktu",
       "one": "{{ count }} produkts",
       "other": "{{ count }} produkti"
     },

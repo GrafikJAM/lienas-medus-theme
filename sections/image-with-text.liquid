@@ -1,8 +1,10 @@
 {%- assign s = section.settings -%}
 <section class="split{% if s.reverse %} split--reverse{% endif %} scheme-{{ s.scheme }}">
-  <div class="split__media">
+  <div class="split__media{% if s.image == blank and s.illustration != 'none' %} split__media--illo{% endif %}">
     {%- if s.image -%}
       {{ s.image | image_url: width: 1800 | image_tag: loading: 'lazy', widths: '600, 900, 1200, 1800', sizes: '(min-width: 850px) 50vw, 100vw', alt: s.image.alt }}
+    {%- elsif s.illustration != 'none' -%}
+      {% render 'illustration', name: s.illustration, class: 'split__illo' %}
     {%- else -%}
       {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
     {%- endif -%}
@@ -23,8 +25,9 @@
 {
   "name": "Image with text",
   "settings": [
-    {"type": "select", "id": "scheme", "label": "Colour block", "default": "dark", "options": [{"value": "light", "label": "LM Light"}, {"value": "honey", "label": "LM Honey"}, {"value": "dark", "label": "LM Dark"}, {"value": "propolis", "label": "LM Propolis"}, {"value": "green", "label": "Green"}, {"value": "lime", "label": "Lime"}, {"value": "lavender", "label": "Lavender"}, {"value": "sky", "label": "Sky"}]},
+    {"type": "select", "id": "scheme", "label": "Colour block", "default": "light", "options": [{"value": "light", "label": "LM Light"}, {"value": "honey", "label": "LM Honey"}, {"value": "dark", "label": "LM Dark"}, {"value": "propolis", "label": "LM Propolis"}, {"value": "green", "label": "Green"}, {"value": "lime", "label": "Lime"}, {"value": "lavender", "label": "Lavender"}, {"value": "sky", "label": "Sky"}]},
     { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "select", "id": "illustration", "label": "Illustration (when no image)", "default": "none", "options": [ { "value": "none", "label": "None" }, { "value": "bee", "label": "Bee" }, { "value": "skep", "label": "Beehive" }, { "value": "dipper", "label": "Honey dipper and jar" }, { "value": "box", "label": "Delivery box" } ] },
     { "type": "checkbox", "id": "reverse", "label": "Image on the right", "default": false },
     { "type": "text", "id": "big_number", "label": "Big number / year", "default": "2006" },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Mūsu stāsts" },

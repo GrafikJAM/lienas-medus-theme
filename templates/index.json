@@ -40,9 +40,13 @@
         "s3"
       ],
       "settings": {
-        "scheme": "honey",
+        "scheme": "light",
+        "layout": "split",
+        "video_url": "https://lienasmedus.lv/cdn/shop/videos/c/vp/15f6fcd3014347e29c696be5bbcb6e15/15f6fcd3014347e29c696be5bbcb6e15.HD-1080p-7.2Mbps-10226363.mp4?v=0",
+        "video_style": "card",
         "button_link": "shopify://collections/visi-produkti",
-        "button2_link": "shopify://pages/par-mums"
+        "button2_link": "shopify://pages/par-mums",
+        "show_stamp": false
       }
     },
     "marquee": {
@@ -137,23 +141,23 @@
     "story": {
       "type": "image-with-text",
       "settings": {
-        "scheme": "dark",
+        "scheme": "light",
         "big_number": "2006",
         "button_link": "shopify://pages/par-mums",
-        "show_stamp": true
+        "show_stamp": false
       }
     },
     "eat": {
       "type": "eat-with",
       "settings": {
-        "scheme": "lime",
+        "scheme": "light",
         "button_link": "shopify://blogs/blogs"
       }
     },
     "mixes": {
       "type": "featured-collection",
       "settings": {
-        "scheme": "honey",
+        "scheme": "light",
         "eyebrow": "Medus + garšaugi",
         "heading": "Medus maisījumi",
         "collection": "medus-maisijumi",
@@ -168,28 +172,32 @@
           "type": "feature",
           "settings": {
             "title": "Bioloģisks",
-            "text": "Bez ķimikālijām – tikai bites, pļava un mežs."
+            "text": "Bez ķimikālijām – tikai bites, pļava un mežs.",
+            "illustration": "bee"
           }
         },
         "f2": {
           "type": "feature",
           "settings": {
             "title": "Ģimenes saimniecība",
-            "text": "Dzimtas tradīcijas biškopībā kopš 2006. gada."
+            "text": "Dzimtas tradīcijas biškopībā kopš 2006. gada.",
+            "illustration": "skep"
           }
         },
         "f3": {
           "type": "feature",
           "settings": {
             "title": "Roku darbs",
-            "text": "Katrs maisījums sajaukts ar rokām mazās partijās."
+            "text": "Katrs maisījums sajaukts ar rokām mazās partijās.",
+            "illustration": "dipper"
           }
         },
         "f4": {
           "type": "feature",
           "settings": {
-            "title": "Piegāde ceturtdienās",
-            "text": "Bezmaksas piegāde katru ceturtdienu 8:00–16:00."
+            "title": "Piegāde uz Kalnciema Tirgu",
+            "text": "Katru sestdienu 8:00–16:00.",
+            "illustration": "box"
           }
         }
       },
@@ -215,7 +223,7 @@
         "b2": {
           "type": "point",
           "settings": {
-            "text": "Bezmaksas piegāde katru ceturtdienu 8:00–16:00"
+            "text": "Piegāde uz Kalnciema Tirgu katru sestdienu 8:00–16:00"
           }
         },
         "b3": {
@@ -231,16 +239,16 @@
         "b3"
       ],
       "settings": {
-        "scheme": "green",
+        "scheme": "light",
         "button_link": "shopify://products/nedelas-kaste"
       }
     },
     "visit": {
       "type": "banner",
       "settings": {
-        "scheme": "propolis",
+        "scheme": "honey",
         "sticker": "Atbrauc ciemos!",
-        "sticker_color": "honey",
+        "sticker_color": "dark",
         "heading": "Ciemojies mūsu saimniecībā",
         "text": "<p>Iepazīsti bites, dārzu un mūsu ceļu uz radošu, dabīgu dzīvesveidu.</p>",
         "button_label": "Piesakies",
@@ -250,7 +258,7 @@
     "newsletter": {
       "type": "newsletter",
       "settings": {
-        "scheme": "honey"
+        "scheme": "light"
       }
     }
   },

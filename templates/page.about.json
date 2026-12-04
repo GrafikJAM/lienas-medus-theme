@@ -1,42 +1,61 @@
 {
   "sections": {
-    "main": {
-      "type": "main-page",
+    "hero": {
+      "type": "hero",
+      "blocks": {},
+      "block_order": [],
       "settings": {
-        "scheme": "honey"
+        "layout": "split",
+        "scheme": "light",
+        "eyebrow": "Par mums",
+        "heading": "Lienas Medus Ģimenes Saimniecība",
+        "text": "<p>Šis ir īsts stāsts par bitēm, upi un zemi, kas mūs baro jau vairāk nekā divus gadu desmitus. Katrs medus burciņš sākas šeit — pļavā, mežmalā un dobumā, kur bites strādā savā ritmā, bez steigas. Mēs ticam, ka labākais medus rodas tur, kur daba drīkst būt tāda, kāda tā ir — un mēs tikai ar pateicību ņemam to, ko tā mums dod.</p>",
+        "button_label": "Visi produkti",
+        "button_link": "shopify://collections/all",
+        "button2_label": "",
+        "video_url": "https://lienasmedus.lv/cdn/shop/videos/c/vp/10e1666de62b4122a44abb5d8bda6395/10e1666de62b4122a44abb5d8bda6395.HD-1080p-7.2Mbps-10217038.mp4?v=0",
+        "video_ratio": 1.8,
+        "video_style": "card",
+        "show_stamp": false
       }
     },
     "story": {
       "type": "image-with-text",
       "settings": {
-        "scheme": "dark",
+        "scheme": "light",
+        "illustration": "bee",
         "big_number": "2006",
-        "show_stamp": true,
-        "button_label": ""
+        "eyebrow": "Sākums",
+        "heading": "Viss sākās liepas dobumā.",
+        "text": "<p>2006. gada vasarā pie mums atlido pirmā bišu saime un iemājo liepas dobumā. Mēs to uztveram kā pārmaiņu zīmi, un tas arī ir sākums mūsu bioloģiskajai saimniekošanai.</p>",
+        "button_label": "",
+        "show_stamp": false
       }
     },
     "family": {
       "type": "image-with-text",
       "settings": {
-        "scheme": "green",
+        "scheme": "light",
         "reverse": true,
+        "illustration": "skep",
         "big_number": "",
         "eyebrow": "Ģimenes saimniecība",
         "heading": "Savas dzīves saimnieki.",
-        "text": "<p>Brīvības sākums ir radošā ikdiena, spēja patstāvīgi domāt un pieņemt ekoloģiskus lēmumus. Mēs turpinām dzimtas tradīcijas, kas izsenis saistītas ar biškopību un zemkopību.</p>",
+        "text": "<p>Mūsu stāsts ir par to, kā būt savas dzīves saimniekiem. Brīvības sākums ir radošā ikdiena, spēja patstāvīgi domāt un pieņemt ekoloģiskus lēmumus. Mēs turpinām mūsu dzimtas veidotās tradīcijas, kas izsenis saistītas ar biškopību un zemkopību.</p>",
         "button_label": ""
       }
     },
     "nature": {
       "type": "image-with-text",
       "settings": {
-        "scheme": "propolis",
+        "scheme": "light",
+        "illustration": "dipper",
         "big_number": "",
         "eyebrow": "No dabas līdz produktam",
         "heading": "Upe, mežs, pļava un dārzs.",
-        "text": "<p>Mācāmies sajust zemi, augus un bites, un izpaužam šīs sajūtas gan radošajos darbos, gan produktos.</p>",
+        "text": "<p>Mēs iedvesmojamies no tā, kas ir apkārt mums — upe, mežs, pļava un pašu stādītais dārzs. Mācāmies sajust zemi, augus, bites un izpaužam šīs sajūtas gan savos radošajos darbos, gan produktos.</p>",
         "button_label": "Visi produkti",
-        "button_link": "shopify://collections/visi-produkti"
+        "button_link": "shopify://collections/all"
       }
     },
     "visit": {
@@ -47,16 +66,25 @@
         "sticker_color": "dark",
         "heading": "Ciemojies mūsu saimniecībā",
         "text": "<p>Iepazīsti mūsu lauksaimniecības procesus un ceļu uz radošu, dabīgu dzīvesveidu.</p>",
+        "image": "shopify://shop_images/Lienas_Medus_Alens_Lidaks_07_2021-272.jpg",
         "button_label": "Piesakies",
         "button_link": "shopify://pages/contact"
+      }
+    },
+    "contact": {
+      "type": "contact-form",
+      "settings": {
+        "scheme": "light",
+        "heading": "Sazinies ar mums!"
       }
     }
   },
   "order": [
-    "main",
+    "hero",
     "story",
     "family",
     "nature",
-    "visit"
+    "visit",
+    "contact"
   ]
 }
