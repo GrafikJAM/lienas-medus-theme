@@ -44,7 +44,18 @@
       "one": "{{ count }} produkts",
       "other": "{{ count }} produkti"
     },
-    "sort_by": "Kārtot"
+    "sort_by": "Kārtot",
+    "sort": {
+      "manual": "Ieteiktie",
+      "best-selling": "Populārākie",
+      "title-ascending": "Alfabētiski, A–Z",
+      "title-descending": "Alfabētiski, Z–A",
+      "price-ascending": "Cena, no zemākās",
+      "price-descending": "Cena, no augstākās",
+      "created-ascending": "Datums, no vecākā",
+      "created-descending": "Datums, no jaunākā",
+      "relevance": "Atbilstība"
+    }
   },
   "cart": {
     "title": "Tavs grozs",
@@ -55,7 +66,8 @@
     "free_shipping_left": "Vēl {{ amount }} līdz bezmaksas piegādei!",
     "free_shipping_reached": "Tev ir bezmaksas piegāde!",
     "note": "Piezīme pasūtījumam",
-    "view_cart": "Skatīt grozu"
+    "view_cart": "Skatīt grozu",
+    "error": "Neizdevās pievienot grozam. Iespējams, produkts ir izpārdots vai pieejams mazākā daudzumā."
   },
   "gift_builder": {
     "title": "Saliec savu dāvanu komplektu",
@@ -100,5 +112,14 @@
     "code": "Kods",
     "use": "Izmantot veikalā",
     "print": "Drukāt"
+  },
+  "forms": {
+    "error_intro": "Lūdzu, pārbaudi šos laukus:",
+    "error_email": "E-pasts",
+    "error_body": "Ziņa",
+    "error_name": "Vārds",
+    "error_phone": "Tālrunis",
+    "error_password": "Parole",
+    "error_generic": "Kaut kas nogāja greizi. Lūdzu, mēģini vēlreiz."
   }
 }

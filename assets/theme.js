@@ -108,7 +108,7 @@
       });
       if (!res.ok) {
         const err = await res.json();
-        alertInline(form, err.description || err.message);
+        alertInline(form, window.theme.strings.cartError);
       } else {
         await refreshCart(true);
       }

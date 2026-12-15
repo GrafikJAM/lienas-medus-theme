@@ -29,7 +29,7 @@
         <label class="visually-hidden" for="SortBy">{{ 'collections.sort_by' | t }}</label>
         <select id="SortBy" name="sort_by" class="select" onchange="this.form.submit()">
           {%- for option in collection.sort_options -%}
-            <option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>
+            <option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected{% endif %}>{%- assign sort_key = 'collections.sort.' | append: option.value -%}{%- assign sort_label = sort_key | t -%}{%- if sort_label contains 'translation missing' -%}{{ option.name | escape }}{%- else -%}{{ sort_label }}{%- endif -%}</option>
           {%- endfor -%}
         </select>
       </form>
