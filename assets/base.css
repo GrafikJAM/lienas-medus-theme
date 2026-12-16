@@ -153,6 +153,19 @@ p { margin: 0 0 1em; }
   border-radius: 11px; background: var(--c-honey); color: var(--c-dark); font-size: .75rem; font-weight: 700;
 }
 .menu-toggle { display: none; }
+/* Navigation centred under the logo */
+@media (min-width: 900px) {
+  .site-header--nav-below .site-header__inner {
+    grid-template-areas: "left logo icons" "nav nav nav";
+    min-height: 0; row-gap: 0; padding-top: 1rem;
+  }
+  .site-header--nav-below .site-header__left { display: contents; }
+  .site-header--nav-below .menu-toggle { grid-area: left; }
+  .site-header--nav-below .site-header__logo { grid-area: logo; }
+  .site-header--nav-below .site-header__icons { grid-area: icons; }
+  .site-header--nav-below .site-header__nav { grid-area: nav; padding: .9rem 0 1rem; }
+  .site-header--nav-below .site-header__nav ul { justify-content: center; gap: 2.2rem; }
+}
 .mobile-nav { display: none; }
 @media (max-width: 899px) {
   .site-header__nav { display: none; }
