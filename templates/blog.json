@@ -23,7 +23,10 @@
           "type": "tab",
           "settings": {
             "blog": "receptes",
-            "label": "Receptes"
+            "label": "Receptes",
+            "tag_shape": "hex",
+            "tag_color": "honey",
+            "tag_rotation": -3
           }
         }
       },
