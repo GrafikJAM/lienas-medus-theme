@@ -6,7 +6,7 @@
         "tab_blog": {
           "type": "tab",
           "settings": {
-            "blog": "news",
+            "blog": "blogs",
             "label": "Blogs"
           }
         },
