@@ -16,7 +16,7 @@
           "type": "sticker",
           "settings": {
             "text": "Bioloģisks",
-            "color": "dark",
+            "color": "green",
             "top": 10,
             "left": 6,
             "tilt": -8
@@ -36,8 +36,8 @@
           "type": "sticker",
           "settings": {
             "text": "Uzturs",
-            "color": "green",
-            "top": 80,
+            "color": "propolis",
+            "top": 79,
             "left": 14,
             "tilt": -4
           }
