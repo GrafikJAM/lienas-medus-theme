@@ -18,7 +18,7 @@
             "blog": "receptes",
             "label": "Receptes",
             "tag_shape": "oval",
-            "tag_color": "lime",
+            "tag_color": "green",
             "tag_rotation": 7
           }
         },
@@ -27,8 +27,8 @@
           "settings": {
             "blog": "blogs",
             "label": "Blogs",
-            "tag_shape": "oct",
-            "tag_color": "green",
+            "tag_shape": "hex",
+            "tag_color": "lavender",
             "tag_rotation": 0
           }
         }
