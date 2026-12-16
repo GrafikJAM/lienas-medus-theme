@@ -1,57 +1,56 @@
 {%- comment -%}
   Page titles (pages, blog, collections, search) as brand label tags.
   Shapes are traced from shapes.ai (straightened): rounded hexagon, octagon, oval.
-  Shape and colour are picked separately in Theme settings → Page titles.
+  Theme settings → Page titles sets the defaults (shape, colour, rotation).
+  Page / Collection / Collections list / Search sections can override them; their
+  title gets classes from the 'title-tag-attrs' snippet. Titles without those
+  attributes (e.g. the blog) get the theme defaults via :not([data-tt]).
   Hexagon and octagon use a 3-slice border-image: the pointed ends keep the exact
   proportions from the artwork, only the straight middle grows with the title.
 {%- endcomment -%}
 {%- liquid
-  assign shape = settings.title_tag_shape | default: 'hex'
-  assign colour = settings.title_tag_color | default: 'honey'
-  case colour
-    when 'lime'
-      assign bg = settings.color_lime
-      assign fg = settings.color_dark
-    when 'green'
-      assign bg = settings.color_green
-      assign fg = settings.color_light
-    when 'lavender'
-      assign bg = settings.color_lavender
-      assign fg = settings.color_light
-    when 'propolis'
-      assign bg = settings.color_propolis
-      assign fg = settings.color_light
-    else
-      assign bg = settings.color_honey
-      assign fg = settings.color_dark
-  endcase
-  assign bg_u = bg | url_encode
-  assign fg_u = fg | url_encode
+  assign d_shape = settings.title_tag_shape | default: 'hex'
+  assign d_colour = settings.title_tag_color | default: 'honey'
+  assign d_rot = settings.title_tag_rotation | default: 0
+  assign colours = 'honey,lime,green,lavender,propolis' | split: ','
 -%}
-{%- if shape != 'plain' -%}
 <style>
   .collection-hero .page-width { text-align: center; }
   .collection-hero__inner { flex-direction: column; align-items: center; justify-content: center; }
   .collection-hero .chips { justify-content: center; }
   .collection-hero .newsletter-form { margin-inline: auto !important; }
   .collection-hero .lead { margin-inline: auto; }
-  .collection-hero h1.display {
-    display: inline-block; margin: .2em auto .15em;
-    font-size: clamp(1.8rem, 4.2vw, 3.3rem); line-height: 1; letter-spacing: 0;
-    color: {{ fg }}; transform: rotate(-3deg);
-    {%- case shape -%}
-    {%- when 'oct' %}
-    border-style: solid; border-color: transparent; border-width: 0 1.154em; padding: .65em .3em;
-    border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='281' height='159.4' viewBox='0 0 281 159.4'%3E%3Cpath fill='{{ bg_u }}' d='M65.6 158.4L1.0 121.2L1.0 38.3L65.6 1.0L215.4 1.0L280.0 38.3L280.0 121.2L215.4 158.4Z'/%3E%3Cpath fill='none' stroke='{{ fg_u }}' stroke-width='1.9' d='M8.0 117.1L8.0 42.3L67.5 8.0L213.6 8.0L273.0 42.3L273.0 117.1L213.6 151.4L67.5 151.5Z'/%3E%3C/svg%3E");
-    border-image-slice: 0 80 0 80 fill; border-image-width: 1; border-image-repeat: stretch;
-    {%- when 'oval' %}
-    padding: .75em 1.5em;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 162' preserveAspectRatio='none'%3E%3Cellipse cx='140' cy='81' rx='138.3' ry='79.85' fill='{{ bg_u }}'/%3E%3Cellipse cx='140' cy='81' rx='126.8' ry='70.8' fill='none' stroke='{{ fg_u }}' stroke-width='1.9' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-    {%- else %}
-    border-style: solid; border-color: transparent; border-width: 0 .972em; padding: .65em .3em;
-    border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300.8' height='141.9' viewBox='0 0 300.8 141.9'%3E%3Cpath fill='{{ bg_u }}' d='M255.6 1.0L45.2 1.0C42.3 1.0 39.6 2.6 38.1 5.1L2.5 66.9C1.0 69.4 1.0 72.5 2.5 75.0L38.1 136.8C39.6 139.3 42.3 140.9 45.2 140.9L255.6 140.9C258.5 140.9 261.2 139.3 262.7 136.8L298.3 75.0C299.8 72.5 299.8 69.4 298.3 66.9L262.7 5.1C261.2 2.6 258.5 1.0 255.6 1.0Z'/%3E%3Cpath fill='none' stroke='{{ fg_u }}' stroke-width='1.9' d='M44.5 133.9L8.2 70.9L44.5 8.0L256.3 8.0L292.6 71.0L256.3 133.9Z'/%3E%3C/svg%3E");
-    border-image-slice: 0 60 0 60 fill; border-image-width: 1; border-image-repeat: stretch;
-    {%- endcase %}
-  }
+  .collection-hero h1.display { display: inline-block; margin: .2em auto .15em; line-height: 1; letter-spacing: 0; transform: rotate(var(--tag-rot, {{ d_rot }}deg)); }
+  .tt-shape{% unless d_shape == 'plain' %}, .collection-hero h1.display:not([data-tt]){% endunless %} { font-size: clamp(1.8rem, 4.2vw, 3.3rem); }
+  .tt-hex{% if d_shape == 'hex' %}, .collection-hero h1.display:not([data-tt]){% endif %} { border-style: solid; border-color: transparent; border-width: 0 .972em; padding: .65em .3em; border-image-slice: 0 60 0 60 fill; border-image-width: 1; border-image-repeat: stretch; }
+  .tt-oct{% if d_shape == 'oct' %}, .collection-hero h1.display:not([data-tt]){% endif %} { border-style: solid; border-color: transparent; border-width: 0 1.154em; padding: .65em .3em; border-image-slice: 0 80 0 80 fill; border-image-width: 1; border-image-repeat: stretch; }
+  .tt-oval{% if d_shape == 'oval' %}, .collection-hero h1.display:not([data-tt]){% endif %} { padding: .75em 1.5em; background-position: center; background-size: 100% 100%; background-repeat: no-repeat; }
+  .collection-hero h1.display.tt-none { border: 0; border-image: none; background: none; padding: 0; color: inherit; }
+  {%- for c in colours -%}
+    {%- liquid
+      case c
+        when 'lime'
+          assign bg_raw = settings.color_lime
+          assign fg_raw = settings.color_dark
+        when 'green'
+          assign bg_raw = settings.color_green
+          assign fg_raw = settings.color_light
+        when 'lavender'
+          assign bg_raw = settings.color_lavender
+          assign fg_raw = settings.color_light
+        when 'propolis'
+          assign bg_raw = settings.color_propolis
+          assign fg_raw = settings.color_light
+        else
+          assign bg_raw = settings.color_honey
+          assign fg_raw = settings.color_dark
+      endcase
+      assign bg = bg_raw | url_encode
+      assign fg = fg_raw | url_encode
+    -%}
+  .tt-c-{{ c }}{% if c == d_colour and d_shape != 'plain' %}, .collection-hero h1.display:not([data-tt]){% endif %} { color: {{ fg_raw }}; }
+  .tt-hex.tt-c-{{ c }}{% if c == d_colour and d_shape == 'hex' %}, .collection-hero h1.display:not([data-tt]){% endif %} { border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300.8' height='141.9' viewBox='0 0 300.8 141.9'%3E%3Cpath fill='{{ bg }}' d='M255.6 1.0L45.2 1.0C42.3 1.0 39.6 2.6 38.1 5.1L2.5 66.9C1.0 69.4 1.0 72.5 2.5 75.0L38.1 136.8C39.6 139.3 42.3 140.9 45.2 140.9L255.6 140.9C258.5 140.9 261.2 139.3 262.7 136.8L298.3 75.0C299.8 72.5 299.8 69.4 298.3 66.9L262.7 5.1C261.2 2.6 258.5 1.0 255.6 1.0Z'/%3E%3Cpath fill='none' stroke='{{ fg }}' stroke-width='1.9' d='M44.5 133.9L8.2 70.9L44.5 8.0L256.3 8.0L292.6 71.0L256.3 133.9Z'/%3E%3C/svg%3E"); }
+  .tt-oct.tt-c-{{ c }}{% if c == d_colour and d_shape == 'oct' %}, .collection-hero h1.display:not([data-tt]){% endif %} { border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='281' height='159.4' viewBox='0 0 281 159.4'%3E%3Cpath fill='{{ bg }}' d='M65.6 158.4L1.0 121.2L1.0 38.3L65.6 1.0L215.4 1.0L280.0 38.3L280.0 121.2L215.4 158.4Z'/%3E%3Cpath fill='none' stroke='{{ fg }}' stroke-width='1.9' d='M8.0 117.1L8.0 42.3L67.5 8.0L213.6 8.0L273.0 42.3L273.0 117.1L213.6 151.4L67.5 151.5Z'/%3E%3C/svg%3E"); }
+  .tt-oval.tt-c-{{ c }}{% if c == d_colour and d_shape == 'oval' %}, .collection-hero h1.display:not([data-tt]){% endif %} { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 162' preserveAspectRatio='none'%3E%3Cellipse cx='140' cy='81' rx='138.3' ry='79.85' fill='{{ bg }}'/%3E%3Cellipse cx='140' cy='81' rx='126.8' ry='70.8' fill='none' stroke='{{ fg }}' stroke-width='1.9' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); }
+  {%- endfor -%}
 </style>
-{%- endif -%}

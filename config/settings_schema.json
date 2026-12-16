@@ -90,6 +90,17 @@
           { "value": "lavender", "label": "Lavender" },
           { "value": "propolis", "label": "LM Propolis" }
         ]
+      },
+      {
+        "type": "range",
+        "id": "title_tag_rotation",
+        "label": "Title tag rotation",
+        "info": "Default tilt. Page, collection and search sections can set their own.",
+        "min": -12,
+        "max": 12,
+        "step": 1,
+        "unit": "°",
+        "default": -3
       }
     ]
   },
