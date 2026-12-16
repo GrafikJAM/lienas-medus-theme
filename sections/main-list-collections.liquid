@@ -1,5 +1,5 @@
 <section class="collection-hero section--tight scheme-{{ section.settings.scheme }}">
-  <div class="page-width"><h1 class="display">{{ section.settings.heading }}</h1></div>
+  <div class="page-width"><h1 class="display {% render 'title-tag-attrs', s: section.settings, part: 'class' %}" {% render 'title-tag-attrs', s: section.settings, part: 'attrs' %}>{{ section.settings.heading }}</h1></div>
 </section>
 <div class="tiles" style="--cols: 3">
   {%- for c in collections -%}
@@ -17,8 +17,126 @@
 {
   "name": "Collections list",
   "settings": [
-    {"type": "select", "id": "scheme", "label": "Colour block", "default": "light", "options": [{"value": "light", "label": "LM Light"}, {"value": "honey", "label": "LM Honey"}, {"value": "dark", "label": "LM Dark"}, {"value": "propolis", "label": "LM Propolis"}, {"value": "green", "label": "Green"}, {"value": "lime", "label": "Lime"}, {"value": "lavender", "label": "Lavender"}, {"value": "sky", "label": "Sky"}]},
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Veikals" }
+    {
+      "type": "select",
+      "id": "scheme",
+      "label": "Colour block",
+      "default": "light",
+      "options": [
+        {
+          "value": "light",
+          "label": "LM Light"
+        },
+        {
+          "value": "honey",
+          "label": "LM Honey"
+        },
+        {
+          "value": "dark",
+          "label": "LM Dark"
+        },
+        {
+          "value": "propolis",
+          "label": "LM Propolis"
+        },
+        {
+          "value": "green",
+          "label": "Green"
+        },
+        {
+          "value": "lime",
+          "label": "Lime"
+        },
+        {
+          "value": "lavender",
+          "label": "Lavender"
+        },
+        {
+          "value": "sky",
+          "label": "Sky"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Veikals"
+    },
+    {
+      "type": "header",
+      "content": "Title tag"
+    },
+    {
+      "type": "select",
+      "id": "tag_shape",
+      "label": "Shape",
+      "default": "theme",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Theme default"
+        },
+        {
+          "value": "hex",
+          "label": "Hexagon"
+        },
+        {
+          "value": "oct",
+          "label": "Octagon"
+        },
+        {
+          "value": "oval",
+          "label": "Oval"
+        },
+        {
+          "value": "plain",
+          "label": "None (plain heading)"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "tag_color",
+      "label": "Colour",
+      "default": "theme",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Theme default"
+        },
+        {
+          "value": "honey",
+          "label": "LM Honey"
+        },
+        {
+          "value": "lime",
+          "label": "Lime"
+        },
+        {
+          "value": "green",
+          "label": "Green"
+        },
+        {
+          "value": "lavender",
+          "label": "Lavender"
+        },
+        {
+          "value": "propolis",
+          "label": "LM Propolis"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "tag_rotation",
+      "label": "Rotation",
+      "min": -12,
+      "max": 12,
+      "step": 1,
+      "unit": "°",
+      "default": -3
+    }
   ]
 }
 {% endschema %}

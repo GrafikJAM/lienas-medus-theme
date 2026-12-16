@@ -108,7 +108,7 @@
       });
       if (!res.ok) {
         const err = await res.json();
-        alertInline(form, err.description || err.message);
+        alertInline(form, window.theme.strings.cartError);
       } else {
         await refreshCart(true);
       }
@@ -188,6 +188,28 @@
   } else {
     $$('.reveal').forEach((el) => el.classList.add('is-visible'));
   }
+
+  /* ---------- Hero video: sound + fullscreen ---------- */
+  document.addEventListener('click', (e) => {
+    const sound = e.target.closest('[data-video-sound]');
+    const full = e.target.closest('[data-video-fullscreen]');
+    if (!sound && !full) return;
+    const wrap = (sound || full).closest('.hero__video-wrap');
+    const video = wrap && wrap.querySelector('video');
+    if (!video) return;
+    if (sound) {
+      video.muted = !video.muted;
+      if (!video.muted) { video.volume = 1; video.play().catch(() => {}); }
+      sound.setAttribute('aria-pressed', String(!video.muted));
+      sound.setAttribute('aria-label', video.muted ? 'Ieslēgt skaņu' : 'Izslēgt skaņu');
+    } else if (document.fullscreenElement) {
+      document.exitFullscreen();
+    } else if (wrap.requestFullscreen) {
+      wrap.requestFullscreen().catch(() => video.webkitEnterFullscreen && video.webkitEnterFullscreen());
+    } else if (video.webkitEnterFullscreen) {
+      video.webkitEnterFullscreen(); /* iOS Safari */
+    }
+  });
 
   /* ---------- Theme editor ---------- */
   document.addEventListener('shopify:section:load', () => {

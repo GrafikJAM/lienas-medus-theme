@@ -1,0 +1,20 @@
+{%- comment -%}
+  Outputs class + data + style attributes for a page title tag.
+  Usage: <h1 class="display {% render 'title-tag-attrs', s: section.settings, part: 'class' %}" {% render 'title-tag-attrs', s: section.settings, part: 'attrs' %}>
+{%- endcomment -%}
+{%- liquid
+  assign shape = s.tag_shape | default: 'theme'
+  if shape == 'theme'
+    assign shape = settings.title_tag_shape | default: 'hex'
+  endif
+  assign colour = s.tag_color | default: 'theme'
+  if colour == 'theme'
+    assign colour = settings.title_tag_color | default: 'honey'
+  endif
+  assign rot = s.tag_rotation | default: 0
+-%}
+{%- if part == 'class' -%}
+  {%- if shape == 'plain' -%}tt-none{%- else -%}tt-shape tt-{{ shape }} tt-c-{{ colour }}{%- endif -%}
+{%- else -%}
+  data-tt style="--tag-rot: {{ rot }}deg"
+{%- endif -%}

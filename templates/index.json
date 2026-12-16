@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
@@ -7,7 +16,7 @@
           "type": "sticker",
           "settings": {
             "text": "Bioloģisks",
-            "color": "dark",
+            "color": "green",
             "top": 10,
             "left": 6,
             "tilt": -8
@@ -27,8 +36,8 @@
           "type": "sticker",
           "settings": {
             "text": "Uzturs",
-            "color": "green",
-            "top": 80,
+            "color": "propolis",
+            "top": 79,
             "left": 14,
             "tilt": -4
           }
@@ -40,9 +49,22 @@
         "s3"
       ],
       "settings": {
-        "scheme": "honey",
+        "layout": "split",
+        "scheme": "light",
+        "eyebrow": "Ģimenes saimniecība kopš 2006",
+        "heading": "Ieguldīt dabā un tradīcijā",
+        "text": "<p>Bioloģisks medus un medus maisījumi no mūsu bitēm, upes un meža.</p>",
+        "button_label": "Iepirkties",
         "button_link": "shopify://collections/visi-produkti",
-        "button2_link": "shopify://pages/par-mums"
+        "button2_label": "Mūsu stāsts",
+        "button2_link": "shopify://pages/par-mums",
+        "video_url": "https://lienasmedus.lv/cdn/shop/videos/c/vp/15f6fcd3014347e29c696be5bbcb6e15/15f6fcd3014347e29c696be5bbcb6e15.HD-1080p-7.2Mbps-10226363.mp4?v=0",
+        "video_ratio": 2,
+        "video_style": "card",
+        "card_tilt": 0,
+        "contain": false,
+        "overlay": 35,
+        "show_stamp": false
       }
     },
     "marquee": {
@@ -93,8 +115,8 @@
             "collection": "medus",
             "title": "Medus",
             "sticker": "300 / 500 g",
-            "scheme": "honey",
-            "cta": "Skatīt"
+            "cta": "Skatīt",
+            "scheme": "honey"
           }
         },
         "t2": {
@@ -103,8 +125,8 @@
             "collection": "medus-maisijumi",
             "title": "Maisījumi",
             "sticker": "13 garšas",
-            "scheme": "green",
-            "cta": "Skatīt"
+            "cta": "Skatīt",
+            "scheme": "green"
           }
         },
         "t3": {
@@ -113,8 +135,8 @@
             "collection": "davanu-komplekti",
             "title": "Komplekti",
             "sticker": "Dāvanām",
-            "scheme": "propolis",
-            "cta": "Skatīt"
+            "cta": "Skatīt",
+            "scheme": "propolis"
           }
         }
       },
@@ -123,42 +145,61 @@
         "t2",
         "t3"
       ],
-      "settings": {}
+      "settings": {
+        "heading": "",
+        "image_style": "fill"
+      }
     },
     "bestsellers": {
       "type": "featured-collection",
       "settings": {
         "scheme": "light",
+        "eyebrow": "Mūsu klientu mīļākie",
+        "heading": "Populārākie",
         "collection": "populari",
         "limit": 4,
-        "columns": 4
+        "columns": 4,
+        "quick_add": true,
+        "show_view_all": true
       }
     },
     "story": {
       "type": "image-with-text",
       "settings": {
-        "scheme": "dark",
+        "scheme": "propolis",
+        "image": "shopify://shop_images/Lienas_Medus_Alens_Lidaks_07_2021-35.jpg",
+        "illustration": "none",
+        "reverse": false,
         "big_number": "2006",
+        "eyebrow": "Mūsu stāsts",
+        "heading": "Viss sākās liepas dobumā.",
+        "text": "<p>2006. gada vasarā pie mums atlidoja pirmā bišu saime un iemājoja liepas dobumā. Tā sākās mūsu bioloģiskā saimniekošana – pie upes, meža un pļavas.</p>",
+        "button_label": "Par mums",
         "button_link": "shopify://pages/par-mums",
-        "show_stamp": true
+        "show_stamp": false
       }
     },
     "eat": {
       "type": "eat-with",
       "settings": {
-        "scheme": "lime",
+        "scheme": "light",
+        "lead": "Ēd to ar:",
+        "list": "tēju, sieru, svaigu maizi, jogurtu, pankūkām, auzu pārslām, marinādēm, salātiem, gaļu, zivīm un vienkārši ar karoti.",
+        "button_label": "Receptes",
         "button_link": "shopify://blogs/receptes"
       }
     },
     "mixes": {
       "type": "featured-collection",
       "settings": {
-        "scheme": "honey",
+        "scheme": "light",
         "eyebrow": "Medus + garšaugi",
         "heading": "Medus maisījumi",
         "collection": "medus-maisijumi",
         "limit": 8,
-        "columns": 4
+        "columns": 4,
+        "quick_add": true,
+        "show_view_all": true
       }
     },
     "features": {
@@ -167,6 +208,7 @@
         "f1": {
           "type": "feature",
           "settings": {
+            "illustration": "bee",
             "title": "Bioloģisks",
             "text": "Bez ķimikālijām – tikai bites, pļava un mežs."
           }
@@ -174,6 +216,7 @@
         "f2": {
           "type": "feature",
           "settings": {
+            "illustration": "skep",
             "title": "Ģimenes saimniecība",
             "text": "Dzimtas tradīcijas biškopībā kopš 2006. gada."
           }
@@ -181,6 +224,7 @@
         "f3": {
           "type": "feature",
           "settings": {
+            "illustration": "dipper",
             "title": "Roku darbs",
             "text": "Katrs maisījums sajaukts ar rokām mazās partijās."
           }
@@ -188,8 +232,9 @@
         "f4": {
           "type": "feature",
           "settings": {
-            "title": "Piegāde ceturtdienās",
-            "text": "Bezmaksas piegāde katru ceturtdienu 8:00–16:00."
+            "illustration": "box",
+            "title": "Piegāde uz Kalnciema Tirgu",
+            "text": "Katru sestdienu 8:00–16:00."
           }
         }
       },
@@ -200,7 +245,8 @@
         "f4"
       ],
       "settings": {
-        "scheme": "light"
+        "scheme": "honey",
+        "heading": ""
       }
     },
     "box": {
@@ -215,7 +261,7 @@
         "b2": {
           "type": "point",
           "settings": {
-            "text": "Bezmaksas piegāde katru ceturtdienu 8:00–16:00"
+            "text": "Piegāde uz Kalnciema Tirgu katru sestdienu 8:00–16:00"
           }
         },
         "b3": {
@@ -231,18 +277,25 @@
         "b3"
       ],
       "settings": {
-        "scheme": "green",
+        "scheme": "light",
+        "sticker": "Sezonāli",
+        "sticker_color": "honey",
+        "heading": "Sezonālās pārtikas kaste",
+        "text": "<p>Svaigi dārzeņi, zaļumi un medus no mūsu saimniecības – katru nedēļu līdz Tavām durvīm.</p>",
+        "image": "shopify://shop_images/AMF9325-Edit.jpg",
+        "button_label": "Pasūtīt kasti",
         "button_link": "shopify://products/nedelas-kaste"
       }
     },
     "visit": {
       "type": "banner",
       "settings": {
-        "scheme": "propolis",
+        "scheme": "green",
         "sticker": "Atbrauc ciemos!",
-        "sticker_color": "honey",
+        "sticker_color": "dark",
         "heading": "Ciemojies mūsu saimniecībā",
         "text": "<p>Iepazīsti bites, dārzu un mūsu ceļu uz radošu, dabīgu dzīvesveidu.</p>",
+        "image": "shopify://shop_images/header.jpg",
         "button_label": "Piesakies",
         "button_link": "shopify://pages/contact"
       }
@@ -250,7 +303,9 @@
     "newsletter": {
       "type": "newsletter",
       "settings": {
-        "scheme": "honey"
+        "scheme": "light",
+        "heading": "Bzzz… jaunumi e-pastā",
+        "text": "<p>Sezonālie piedāvājumi, receptes un ielūgumi uz saimniecību. Ne biežāk kā reizi mēnesī.</p>"
       }
     }
   },

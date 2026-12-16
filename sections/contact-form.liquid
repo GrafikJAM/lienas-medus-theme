@@ -6,7 +6,7 @@
       {%- if form.posted_successfully? -%}
         <p class="form-message" role="status">{{ 'contact.success' | t }}</p>
       {%- elsif form.errors -%}
-        <div class="form-message" role="alert">{{ form.errors | default_errors }}</div>
+        <div class="form-message" role="alert">{% render 'form-errors', errors: form.errors %}</div>
       {%- endif -%}
       <div class="form-grid" style="margin-top:1.5rem">
         <div class="field"><label class="label" for="ContactName">{{ 'contact.name' | t }}</label><input id="ContactName" name="contact[name]" autocomplete="name" value="{{ form.name }}"></div>
