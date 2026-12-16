@@ -1,5 +1,26 @@
 <section class="collection-hero section--tight scheme-{{ section.settings.scheme }}">
-  <div class="page-width"><h1 class="display">{{ blog.title }}</h1></div>
+  <div class="page-width">
+    {%- liquid
+      assign tab_tag = nil
+      for block in section.blocks
+        if block.settings.blog != blank and block.settings.blog.handle == blog.handle
+          assign tab_tag = block.settings
+          break
+        endif
+      endfor
+    -%}
+    <h1 class="display {% render 'title-tag-attrs', s: section.settings, t: tab_tag, part: 'class' %}" {% render 'title-tag-attrs', s: section.settings, t: tab_tag, part: 'attrs' %}>{{ blog.title }}</h1>
+    {%- if section.blocks.size > 1 -%}
+      <nav class="chips blog-tabs" aria-label="{{ 'blog.tabs' | t }}">
+        {%- for block in section.blocks -%}
+          {%- assign tab_blog = block.settings.blog -%}
+          {%- if tab_blog != blank -%}
+            <a class="chip" href="{{ tab_blog.url }}"{% if tab_blog.handle == blog.handle %} aria-current="page"{% endif %} {{ block.shopify_attributes }}>{{ block.settings.label | default: tab_blog.title }}</a>
+          {%- endif -%}
+        {%- endfor -%}
+      </nav>
+    {%- endif -%}
+  </div>
 </section>
 <section class="section">
   <div class="page-width">
@@ -17,7 +38,7 @@
         {%- endfor -%}
       </div>
       {%- if paginate.pages > 1 -%}
-        <nav class="pagination" aria-label="Pagination">
+        <nav class="pagination" aria-label="Lapas">
           {%- for part in paginate.parts -%}
             {%- if part.is_link -%}<a href="{{ part.url }}">{{ part.title }}</a>{%- else -%}<span class="current">{{ part.title }}</span>{%- endif -%}
           {%- endfor -%}
@@ -28,5 +49,222 @@
 </section>
 
 {% schema %}
-{ "name": "Blog", "settings": [ {"type": "select", "id": "scheme", "label": "Colour block", "default": "lime", "options": [{"value": "light", "label": "LM Light"}, {"value": "honey", "label": "LM Honey"}, {"value": "dark", "label": "LM Dark"}, {"value": "propolis", "label": "LM Propolis"}, {"value": "green", "label": "Green"}, {"value": "lime", "label": "Lime"}, {"value": "lavender", "label": "Lavender"}, {"value": "sky", "label": "Sky"}]} ] }
+{
+  "name": "Blog",
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        {
+          "type": "blog",
+          "id": "blog",
+          "label": "Blog"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "info": "Defaults to the blog title"
+        },
+        {
+          "type": "header",
+          "content": "Title tag on this blog's page"
+        },
+        {
+          "type": "select",
+          "id": "tag_shape",
+          "label": "Shape",
+          "default": "section",
+          "options": [
+            {
+              "value": "section",
+              "label": "Same as section"
+            },
+            {
+              "value": "theme",
+              "label": "Theme default"
+            },
+            {
+              "value": "hex",
+              "label": "Hexagon"
+            },
+            {
+              "value": "oct",
+              "label": "Octagon"
+            },
+            {
+              "value": "oval",
+              "label": "Oval"
+            },
+            {
+              "value": "plain",
+              "label": "None (plain heading)"
+            }
+          ],
+          "info": "Title tag on this blog's page. Same as section uses the Blog section's title tag settings."
+        },
+        {
+          "type": "select",
+          "id": "tag_color",
+          "label": "Colour",
+          "default": "theme",
+          "options": [
+            {
+              "value": "theme",
+              "label": "Theme default"
+            },
+            {
+              "value": "honey",
+              "label": "LM Honey"
+            },
+            {
+              "value": "lime",
+              "label": "Lime"
+            },
+            {
+              "value": "green",
+              "label": "Green"
+            },
+            {
+              "value": "lavender",
+              "label": "Lavender"
+            },
+            {
+              "value": "propolis",
+              "label": "LM Propolis"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "id": "tag_rotation",
+          "label": "Rotation",
+          "min": -12,
+          "max": 12,
+          "step": 1,
+          "unit": "°",
+          "default": -3
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "select",
+      "id": "scheme",
+      "label": "Colour block",
+      "default": "light",
+      "options": [
+        {
+          "value": "light",
+          "label": "LM Light"
+        },
+        {
+          "value": "honey",
+          "label": "LM Honey"
+        },
+        {
+          "value": "dark",
+          "label": "LM Dark"
+        },
+        {
+          "value": "propolis",
+          "label": "LM Propolis"
+        },
+        {
+          "value": "green",
+          "label": "Green"
+        },
+        {
+          "value": "lime",
+          "label": "Lime"
+        },
+        {
+          "value": "lavender",
+          "label": "Lavender"
+        },
+        {
+          "value": "sky",
+          "label": "Sky"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Title tag"
+    },
+    {
+      "type": "select",
+      "id": "tag_shape",
+      "label": "Shape",
+      "default": "theme",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Theme default"
+        },
+        {
+          "value": "hex",
+          "label": "Hexagon"
+        },
+        {
+          "value": "oct",
+          "label": "Octagon"
+        },
+        {
+          "value": "oval",
+          "label": "Oval"
+        },
+        {
+          "value": "plain",
+          "label": "None (plain heading)"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "tag_color",
+      "label": "Colour",
+      "default": "theme",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Theme default"
+        },
+        {
+          "value": "honey",
+          "label": "LM Honey"
+        },
+        {
+          "value": "lime",
+          "label": "Lime"
+        },
+        {
+          "value": "green",
+          "label": "Green"
+        },
+        {
+          "value": "lavender",
+          "label": "Lavender"
+        },
+        {
+          "value": "propolis",
+          "label": "LM Propolis"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "tag_rotation",
+      "label": "Rotation",
+      "min": -12,
+      "max": 12,
+      "step": 1,
+      "unit": "°",
+      "default": -3
+    }
+  ]
+}
 {% endschema %}

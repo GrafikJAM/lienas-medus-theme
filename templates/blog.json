@@ -1,9 +1,47 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
       "type": "main-blog",
+      "blocks": {
+        "tab_recipes": {
+          "type": "tab",
+          "settings": {
+            "blog": "receptes",
+            "label": "Receptes",
+            "tag_shape": "oval",
+            "tag_color": "green",
+            "tag_rotation": 7
+          }
+        },
+        "tab_blog": {
+          "type": "tab",
+          "settings": {
+            "blog": "blogs",
+            "label": "Blogs",
+            "tag_shape": "hex",
+            "tag_color": "lavender",
+            "tag_rotation": 0
+          }
+        }
+      },
+      "block_order": [
+        "tab_recipes",
+        "tab_blog"
+      ],
       "settings": {
-        "scheme": "lime"
+        "scheme": "light",
+        "tag_shape": "oval",
+        "tag_color": "lime",
+        "tag_rotation": 3
       }
     }
   },

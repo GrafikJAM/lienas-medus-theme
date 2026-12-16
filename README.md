@@ -57,6 +57,9 @@ image in the theme editor.
    *Saliec savu dāvanu komplektu!* — customers pick 3 mixes; the selection is saved
    as a line item property.
 6. **Pages**: assign `page.about` to *Par Mums* and `page.contact` to *Kontakti*.
+7. **Recipes**: 13 ready-made recipes (one per honey mix) are in `content/recipes/`. Publish them as
+   blog posts with the `article.recipe` template; the tag `produkts-<handle>` links the mix. See
+   `content/recipes/README.md`.
 
 ## Development
 

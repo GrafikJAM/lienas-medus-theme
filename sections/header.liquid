@@ -1,9 +1,9 @@
 {%- liquid
   assign menu = section.settings.menu
 -%}
-<header class="site-header scheme-{{ section.settings.scheme }}">
+<header class="site-header scheme-{{ section.settings.scheme }}{% if section.settings.nav_position != 'left' %} site-header--nav-below{% endif %}">
   <div class="page-width site-header__inner">
-    <div>
+    <div class="site-header__left">
       <button type="button" class="icon-button menu-toggle" data-menu-open aria-label="{{ 'general.menu' | t }}">{% render 'icon', name: 'menu' %}</button>
       <nav class="site-header__nav" aria-label="{{ 'general.menu' | t }}">
         <ul>
@@ -53,6 +53,12 @@
     { "type": "image_picker", "id": "logo", "label": "Custom logo image (optional)", "info": "Leave empty to use the built-in vector LIENAS ⬢ MEDUS logo." },
     { "type": "range", "id": "logo_height", "label": "Logo height", "min": 24, "max": 80, "step": 2, "unit": "px", "default": 48 },
     { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    {
+      "type": "select", "id": "nav_position", "label": "Navigation position", "default": "below",
+      "options": [
+        { "value": "below", "label": "Centred under the logo" }, { "value": "left", "label": "Left of the logo" }
+      ]
+    },
     {
       "type": "select", "id": "scheme", "label": "Colour", "default": "light",
       "options": [

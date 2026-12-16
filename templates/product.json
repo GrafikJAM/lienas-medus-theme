@@ -24,7 +24,7 @@
         "ship": {
           "type": "text",
           "settings": {
-            "text": "Bezmaksas piegāde ceturtdienās",
+            "text": "Piegāde uz Kalnciema Tirgu sestdienās",
             "style": "label"
           }
         },
@@ -46,7 +46,7 @@
           "type": "collapsible",
           "settings": {
             "heading": "Piegāde",
-            "content": "<p>Bezmaksas piegāde katru ceturtdienu 8:00–16:00.</p>"
+            "content": "<p>Piegāde uz Kalnciema Tirgu katru sestdienu 8:00–16:00.</p>"
           }
         }
       },
@@ -65,7 +65,7 @@
     "related": {
       "type": "related-products",
       "settings": {
-        "scheme": "honey",
+        "scheme": "light",
         "heading": "Lieliski sader ar",
         "fallback_collection": "populari"
       }
