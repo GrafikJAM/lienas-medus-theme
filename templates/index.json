@@ -70,10 +70,10 @@
     "marquee": {
       "type": "marquee",
       "blocks": {
-        "m1": {
+        "item_YWbVpM": {
           "type": "item",
           "settings": {
-            "text": "Bioloģisks medus"
+            "text": "Medus"
           }
         },
         "m2": {
@@ -93,13 +93,27 @@
           "settings": {
             "text": "Kopš 2006"
           }
+        },
+        "item_CTMQJq": {
+          "type": "item",
+          "settings": {
+            "text": "Medus Maisījumi"
+          }
+        },
+        "item_FjpagV": {
+          "type": "item",
+          "settings": {
+            "text": "Bioloģiska pārtika"
+          }
         }
       },
       "block_order": [
-        "m1",
+        "item_YWbVpM",
         "m2",
         "m3",
-        "m4"
+        "m4",
+        "item_CTMQJq",
+        "item_FjpagV"
       ],
       "settings": {
         "scheme": "dark",
