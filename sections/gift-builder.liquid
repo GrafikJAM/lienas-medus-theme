@@ -44,7 +44,7 @@
         </div>
       {%- endform -%}
     {%- else -%}
-      <p>Choose the gift set product and the mixes collection in the theme editor.</p>
+      <p>Tēmas redaktorā izvēlies dāvanu komplekta produktu un maisījumu kolekciju.</p>
     {%- endif -%}
   </div>
 </section>
@@ -53,7 +53,7 @@
 {
   "name": "Gift set builder",
   "settings": [
-    {"type": "select", "id": "scheme", "label": "Colour block", "default": "honey", "options": [{"value": "light", "label": "LM Light"}, {"value": "honey", "label": "LM Honey"}, {"value": "dark", "label": "LM Dark"}, {"value": "propolis", "label": "LM Propolis"}, {"value": "green", "label": "Green"}, {"value": "lime", "label": "Lime"}, {"value": "lavender", "label": "Lavender"}, {"value": "sky", "label": "Sky"}]},
+    {"type": "select", "id": "scheme", "label": "Colour block", "default": "light", "options": [{"value": "light", "label": "LM Light"}, {"value": "honey", "label": "LM Honey"}, {"value": "dark", "label": "LM Dark"}, {"value": "propolis", "label": "LM Propolis"}, {"value": "green", "label": "Green"}, {"value": "lime", "label": "Lime"}, {"value": "lavender", "label": "Lavender"}, {"value": "sky", "label": "Sky"}]},
     { "type": "product", "id": "gift_product", "label": "Gift set product", "info": "E.g. “Saliec savu dāvanu komplektu!”" },
     { "type": "collection", "id": "collection", "label": "Mixes to choose from", "info": "E.g. Medus Maisījumi" },
     { "type": "range", "id": "count", "label": "Jars per set", "min": 2, "max": 6, "step": 1, "default": 3 },

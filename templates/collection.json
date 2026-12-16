@@ -1,15 +1,33 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
       "type": "main-collection",
       "settings": {
-        "scheme": "honey"
+        "scheme": "light",
+        "menu": "",
+        "per_page": 24,
+        "columns": 4,
+        "quick_add": true,
+        "tag_shape": "oct",
+        "tag_color": "propolis",
+        "tag_rotation": -3
       }
     },
     "newsletter": {
       "type": "newsletter",
       "settings": {
-        "scheme": "dark"
+        "scheme": "light",
+        "heading": "Bzzz… jaunumi e-pastā",
+        "text": "<p>Sezonālie piedāvājumi, receptes un ielūgumi uz saimniecību. Ne biežāk kā reizi mēnesī.</p>"
       }
     }
   },

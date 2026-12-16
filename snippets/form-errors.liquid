@@ -1,0 +1,16 @@
+{%- comment -%} Latvian form error list. Usage: {% render 'form-errors', errors: form.errors %} {%- endcomment -%}
+{%- if errors -%}
+  {%- assign labels = '' -%}
+  {%- for field in errors -%}
+    {%- case field -%}
+      {%- when 'email' -%}{%- assign l = 'forms.error_email' | t -%}
+      {%- when 'body' -%}{%- assign l = 'forms.error_body' | t -%}
+      {%- when 'name' -%}{%- assign l = 'forms.error_name' | t -%}
+      {%- when 'phone' -%}{%- assign l = 'forms.error_phone' | t -%}
+      {%- when 'password' -%}{%- assign l = 'forms.error_password' | t -%}
+      {%- else -%}{%- assign l = '' -%}
+    {%- endcase -%}
+    {%- if l != blank -%}{%- assign labels = labels | append: l | append: ', ' -%}{%- endif -%}
+  {%- endfor -%}
+  {%- if labels != blank -%}{{ 'forms.error_intro' | t }} {{ labels | remove_last: ', ' }}{%- else -%}{{ 'forms.error_generic' | t }}{%- endif -%}
+{%- endif -%}

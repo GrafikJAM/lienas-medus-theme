@@ -28,6 +28,7 @@
     {% render 'css-variables' %}
 
     {{ 'base.css' | asset_url | stylesheet_tag }}
+    {% render 'title-tag-styles' %}
     <script src="{{ 'theme.js' | asset_url }}" defer></script>
 
     {{ content_for_header }}
@@ -60,7 +61,8 @@
           soldOut: {{ 'products.product.sold_out' | t | json }},
           adding: {{ 'products.product.adding' | t | json }},
           pickThree: {{ 'gift_builder.pick_more' | t | json }},
-          giftReady: {{ 'gift_builder.ready' | t | json }}
+          giftReady: {{ 'gift_builder.ready' | t | json }},
+          cartError: {{ 'cart.error' | t | json }}
         }
       };
     </script>

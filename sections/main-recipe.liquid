@@ -1,0 +1,49 @@
+{%- comment -%}
+  Recipe article. Use with the article template "recipe".
+  Link the honey mix by adding the article tag  produkts-<product handle>,
+  e.g. "produkts-kadikoga". The mix then shows as a buy card beside the recipe.
+  Article body layout (see content/recipes/): intro paragraph, a .recipe-facts list,
+  h2 Sastāvdaļas + ul, h2 Pagatavošana + ol, .recipe-tip paragraph.
+{%- endcomment -%}
+{%- liquid
+  assign mix = blank
+  for tag in article.tags
+    if tag contains 'produkts-'
+      assign mix_handle = tag | remove_first: 'produkts-'
+      assign mix = all_products[mix_handle]
+      break
+    endif
+  endfor
+-%}
+<article class="section">
+  <div class="page-width">
+    <header class="recipe__head">
+      <p class="label"><a href="{{ blog.url }}">← {{ 'blog.back' | t }}</a>{% if mix != blank %} · {{ section.settings.with_label }} {{ mix.title }}{% endif %}</p>
+      <h1>{{ article.title }}</h1>
+    </header>
+    {%- if article.image -%}
+      <div class="recipe__image">
+        {{ article.image | image_url: width: 2000 | image_tag: loading: 'eager', widths: '600, 900, 1200, 1600, 2000', sizes: '(min-width: 1200px) 1100px, 100vw', alt: article.image.alt | default: article.title }}
+      </div>
+    {%- endif -%}
+    <div class="recipe__grid{% if mix == blank %} recipe__grid--solo{% endif %}">
+      <div class="rte recipe__body">{{ article.content }}</div>
+      {%- if mix != blank -%}
+        <aside class="recipe__aside">
+          <p class="label">{{ section.settings.aside_heading }}</p>
+          {% render 'product-card', product: mix, quick_add: true, loading: 'eager' %}
+        </aside>
+      {%- endif -%}
+    </div>
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "Recipe",
+  "settings": [
+    { "type": "text", "id": "with_label", "label": "Label before the mix name", "default": "Ar" },
+    { "type": "text", "id": "aside_heading", "label": "Mix card heading", "default": "Šajā receptē" }
+  ]
+}
+{% endschema %}

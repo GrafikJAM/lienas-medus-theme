@@ -1,6 +1,6 @@
 <section class="collection-hero section--tight scheme-honey">
   <div class="page-width">
-    <h1 class="display">{{ 'general.search' | t }}</h1>
+    <h1 class="display {% render 'title-tag-attrs', s: section.settings, part: 'class' %}" {% render 'title-tag-attrs', s: section.settings, part: 'attrs' %}>{{ 'general.search' | t }}</h1>
     <form action="{{ routes.search_url }}" method="get" role="search" class="newsletter-form" style="margin-left:0">
       <label class="visually-hidden" for="SearchInput">{{ 'general.search' | t }}</label>
       <input id="SearchInput" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'search.placeholder' | t }}">
@@ -29,5 +29,83 @@
 </section>
 
 {% schema %}
-{ "name": "Search" }
+{
+  "name": "Search",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Title tag"
+    },
+    {
+      "type": "select",
+      "id": "tag_shape",
+      "label": "Shape",
+      "default": "theme",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Theme default"
+        },
+        {
+          "value": "hex",
+          "label": "Hexagon"
+        },
+        {
+          "value": "oct",
+          "label": "Octagon"
+        },
+        {
+          "value": "oval",
+          "label": "Oval"
+        },
+        {
+          "value": "plain",
+          "label": "None (plain heading)"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "tag_color",
+      "label": "Colour",
+      "default": "theme",
+      "options": [
+        {
+          "value": "theme",
+          "label": "Theme default"
+        },
+        {
+          "value": "honey",
+          "label": "LM Honey"
+        },
+        {
+          "value": "lime",
+          "label": "Lime"
+        },
+        {
+          "value": "green",
+          "label": "Green"
+        },
+        {
+          "value": "lavender",
+          "label": "Lavender"
+        },
+        {
+          "value": "propolis",
+          "label": "LM Propolis"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "tag_rotation",
+      "label": "Rotation",
+      "min": -12,
+      "max": 12,
+      "step": 1,
+      "unit": "°",
+      "default": -3
+    }
+  ]
+}
 {% endschema %}
