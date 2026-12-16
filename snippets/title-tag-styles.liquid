@@ -1,0 +1,51 @@
+{%- comment -%}
+  Page titles (pages, blog, collections, search) styled as the brand label tags
+  from the print files: "Medus" hexagon, "Bio Pārtika" octagon, "Garša" oval.
+  The tag outline is a 9-slice SVG (border-image), so the pointed ends keep their
+  shape whatever the title length. Colours follow the brand colour settings.
+{%- endcomment -%}
+{%- liquid
+  assign style = settings.title_tag_style | default: 'honey_hex'
+  assign dark = settings.color_dark | url_encode
+  assign light = settings.color_light | url_encode
+  case style
+    when 'green_oct'
+      assign fill = settings.color_green | url_encode
+      assign line = light
+      assign text = settings.color_light
+      assign outer = 'M30 4H170L196 28V72L170 96H30L4 72V28Z'
+      assign inner = 'M33 13H167L187 32V68L167 87H33L13 68V32Z'
+    else
+      assign fill = settings.color_honey | url_encode
+      assign line = dark
+      assign text = settings.color_dark
+      assign outer = 'M40 4H160L196 50L160 96H40L4 50Z'
+      assign inner = 'M44 13H156L185 50L156 87H44L15 50Z'
+  endcase
+-%}
+{%- if style != 'plain' -%}
+<style>
+  .collection-hero .page-width { text-align: center; }
+  .collection-hero__inner { flex-direction: column; align-items: center; justify-content: center; }
+  .collection-hero .chips { justify-content: center; }
+  .collection-hero .newsletter-form { margin-inline: auto !important; }
+  .collection-hero .lead { margin-inline: auto; }
+  .collection-hero h1.display {
+    display: inline-block; margin: .25em auto .2em;
+    font-size: clamp(2.2rem, 5.5vw, 4.2rem); line-height: 1; letter-spacing: 0;
+    transform: rotate(-2deg);
+    {%- if style == 'lavender_oval' %}
+    padding: .6em 1.6em; border-radius: 50%;
+    background: {{ settings.color_lavender }}; color: {{ settings.color_light }};
+    box-shadow: inset 0 0 0 .2em {{ settings.color_lavender }}, inset 0 0 0 calc(.2em + 2px) {{ settings.color_dark }};
+    {%- else %}
+    color: {{ text }};
+    border-style: solid; border-color: transparent;
+    border-width: 0 .95em; padding: .45em .8em;
+    border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100'%3E%3Cpath d='{{ outer }}' fill='{{ fill }}' stroke='{{ fill }}' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='{{ inner }}' fill='none' stroke='{{ line }}' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E");
+    border-image-slice: 0 50 0 50 fill; border-image-width: 1; border-image-repeat: stretch;
+    {%- endif %}
+  }
+  @media (max-width: 749px) { .collection-hero h1.display { font-size: clamp(1.8rem, 9vw, 2.6rem); } }
+</style>
+{%- endif -%}

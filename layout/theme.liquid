@@ -28,6 +28,7 @@
     {% render 'css-variables' %}
 
     {{ 'base.css' | asset_url | stylesheet_tag }}
+    {% render 'title-tag-styles' %}
     <script src="{{ 'theme.js' | asset_url }}" defer></script>
 
     {{ content_for_header }}

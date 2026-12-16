@@ -63,6 +63,24 @@
     ]
   },
   {
+    "name": "Page titles",
+    "settings": [
+      {
+        "type": "select",
+        "id": "title_tag_style",
+        "label": "Page title style",
+        "info": "Page, blog, collection and search titles shown as a brand label tag.",
+        "default": "honey_hex",
+        "options": [
+          { "value": "honey_hex", "label": "Honey hexagon (Medus)" },
+          { "value": "green_oct", "label": "Green octagon (Bio Pārtika)" },
+          { "value": "lavender_oval", "label": "Lavender oval (Garša)" },
+          { "value": "plain", "label": "Plain heading" }
+        ]
+      }
+    ]
+  },
+  {
     "name": "Layout",
     "settings": [
       { "type": "range", "id": "page_width", "label": "Page width", "min": 1000, "max": 1600, "step": 50, "unit": "px", "default": 1400 },
